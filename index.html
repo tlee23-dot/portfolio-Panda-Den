@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cozy Panda Den</title>
+
+
+    <!-- Tailwind CSS Engine for Layout Utilities -->
+    <script src="https://cdn.tailwindcss.com"> </script>
+    <!-- Link the style -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-8">
+
+    <!--  1. MAIN HOMEPAGE DASHBOARD VIEW -->
+    <main id="main-view" class="max-w-4xl mx-auto my-12 px-4 w-full space-y-8 transition-all">
+        <!-- Hero Box -->
+        <header class="kawaii-panel p-8 rounded-[2rem] text-center relative overflow-hidden animate-float">
+            <span class="absolute top-4 left-6 text-2xl opacity-40 select-none"> </span>
+            <span class="absolute bottom-6 right-8 text-2xl opacity-40 select-none"> </span>
+            <span class="absolute top-6 right-12 text-2xl opacity-40 select-none"> </span>
+
+            <div class="inline-flex items-center gap-1.5 bg-sky-100/80 border border-sky-200 text-sky-600 px-4 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+                munching on bamboo & building apps
+            </div>
+            
+            <h1 class="text-4xl font-extrabold text-stone-800 tracking-tight">
+                Welcome to my Cozy Den! 
+            </h1>
+            <p class="text-stone-500 max-w-md mx-auto mt-2 text-sm leading-relaxed">
+                Hi, I'm a developer who loves building warm digital spaces. Drop your shoes at the door, grab a cup of tea, and look around!
+            </p>
+        </header>
+
+        <!-- Content Split Blocks -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- About Box -->
+            <div class="kawaii-panel p-6 rounded-2xl text-left hover:scale-[1.01] transition-transform duration-300">
+                <h2 class="text-lg font-bold text-sky-600 mb-2 flex items-center gap-2">
+                    My Story
+                </h2>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    I code frontends that are smooth, intuitive, and fun to look at. When I'm not configuring state loops, I'm analyzing data systems or sketching cute characters.
+                </p>
+            </div>
+
+            <!-- Toolkit Box -->
+            <div class="kawaii-panel p-6 rounded-2xl text-left bg-sky-50/40">
+                <h2 class="text-lg font-bold text-sky-800 mb-3 flex items-center gap-2">
+                    Little Toolkit 
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-white border-2 border-sky-100/80 text-sky-800 px-3 py-1 rounded-xl text-xs font-semibold">JavaScript </span>
+                    <span class="bg-white border-2 border-sky-100/80 text-sky-800 px-3 py-1 rounded-xl text-xs font-semibold">Canvas API </span>
+                    <span class="bg-white border-2 border-sky-100/80 text-sky-800 px-3 py-1 rounded-xl text-xs font-semibold">Tailwind </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playground Invitation Banner -->
+        <section class="kawaii-panel p-8 rounded-[2rem] max-w-xl mx-auto text-center bg-gradient-to-b from-white to-sky-50/20">
+            <h3 class="text-xl font-bold text-stone-800 mb-1">Time for a Game Break? </h3>
+            <p class="text-stone-400 text-sm mb-5">Take a quick quiz to unlock the fun photobooth and arcade runner!</p>
+            
+            <button onclick="navigateTo('quiz-view')" class="bg-sky-400 hover:bg-sky-300 text-slate-900 font-extrabold text-sm py-3.5 px-8 rounded-2xl shadow-md shadow-sky-200 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                Play with the Pandas 
+            </button>
+        </section>
+    </main>
+
+    <!-- 2. INTERACTIVE QUIZ VIEW -->
+    <section id="quiz-view" class="hidden max-w-xl mx-auto my-12 px-4 w-full space-y-6">
+        <div class="kawaii-panel p-8 rounded-[2rem] text-center space-y-6">
+            <div class="text-xs font-bold text-sky-500 uppercase tracking-wider">Panda Personality Matcher </div>
+            <h2 id="question-text" class="text-2xl font-bold text-stone-800">Loading your question...</h2>
+            
+            <div id="options-container" class="space-y-3 pt-2"></div>
+            
+            <button onclick="navigateTo('main-view')" class="text-xs text-stone-400 hover:text-stone-600 transition-colors pt-4 block mx-auto underline">
+                Back to Dashboard
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. PHOTOBOOTH VIEW (WITH PANDA OVERLAY) -->
+    <section id="photobooth-view" class="hidden max-w-2xl mx-auto my-12 px-4 w-full space-y-6">
+        <div class="kawaii-panel p-8 rounded-[2rem] text-center space-y-6">
+            <div>
+                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Your Assigned Sanctuary</span>
+                <h2 id="result-type" class="text-2xl font-bold text-stone-800 mt-1">Calculating habitat...</h2>
+            </div>
+
+            <!-- Live Camera Viewfinder Box -->
+            <div class="relative w-full max-w-md mx-auto aspect-[4/3] bg-stone-900 rounded-2xl overflow-hidden border-4 border-white shadow-md">
+                <video id="webcam" autocomplete="off" autoplay playsinline class="w-full h-full object-cover scale-x-[-1]"></video>
+                
+                <!-- Bouncing Live Panda Overlay Companion -->
+                <div class="absolute bottom-0 right-4 text-7xl select-none pointer-events-none z-10 animate-bounce" style="animation-duration: 2.5s;">
+                    🐼
+                </div>
+
+                <div class="absolute bottom-4 left-4 bg-black/40 text-white text-xs px-2 py-1 rounded-md backdrop-blur-sm pointer-events-none">
+                    Live Preview
+                </div>
+            </div>
+
+            <!-- Photobooth Controls -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center pt-2">
+                <button onclick="takePhoto()" class="w-full sm:w-auto bg-sky-400 hover:bg-sky-300 text-slate-900 font-extrabold text-sm py-3 px-6 rounded-2xl shadow-md shadow-sky-100 hover:scale-103 active:scale-97 transition-all cursor-pointer">
+                    Capture Snapshot 
+                </button>
+                <button onclick="navigateTo('game-view')" class="w-full sm:w-auto bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-extrabold text-sm py-3 px-6 rounded-2xl shadow-md shadow-emerald-100 hover:scale-103 active:scale-97 transition-all cursor-pointer">
+                    Enter the Arcade 
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 2D CANVAS ARCADE GAME VIEW-->
+    <section id="game-view" class="hidden max-w-2xl mx-auto my-12 px-4 w-full space-y-6">
+        <div class="kawaii-panel p-8 rounded-[2rem] text-center space-y-4">
+            <div>
+                <h2 class="text-2xl font-bold text-stone-800">Panda Bamboo Dash </h2>
+                <p class="text-stone-400 text-xs mt-0.5">Press Spacebar or Click screen to jump over incoming sprouts!</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border-2 border-stone-100 overflow-hidden shadow-sm max-w-lg mx-auto">
+                <canvas id="gameCanvas" width="480" height="240" class="block w-full bg-gradient-to-b from-sky-50/40 to-white cursor-pointer"></canvas>
+            </div>
+
+            <div class="flex justify-center gap-4 pt-2">
+                <button onclick="navigateTo('main-view')" class="text-sm font-semibold text-stone-500 hover:text-stone-800 bg-stone-100 hover:bg-stone-200 px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                    Exit to Home
+                </button>
+                <button onclick="initiateGame()" class="text-sm font-semibold text-sky-700 hover:text-sky-900 bg-sky-100 hover:bg-sky-200 px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                    Restart Run 
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core App Logic Engine Link -->
+    <script src="app.js"></script>
+</body>
+</html>
